@@ -1,0 +1,8 @@
+{
+  "name": "tillbound",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public"
+  }
+}

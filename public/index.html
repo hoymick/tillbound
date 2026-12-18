@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A spending budget for one AI job.">
+  <title>Tillbound</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i></span>Tillbound</div>
+    <span class="mode">Interactive demo</span>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>A budget for<br>one AI job.</h1>
+      <p>Decide what your agent can spend. See every payment it makes.</p>
+    </div>
+    <div class="workspace">
+      <section class="controls" aria-labelledby="job-title">
+        <div class="section-head">
+          <h2 id="job-title">Supplier research</h2>
+          <span id="status" class="status">Ready</span>
+        </div>
+        <p class="description">Give the agent a budget to look up wholesale prices.</p>
+        <form id="create">
+          <label for="budget">Job budget <span>(demo XLM)</span></label>
+          <div class="input-wrap"><input id="budget" type="number" required min="0.20" max="1000" step="0.01" value="2.00"><span>XLM</span></div>
+          <div class="rules">
+            <div><span>Approved provider</span><strong>Supplier Registry</strong></div>
+            <div><span>Access window</span><strong>15 minutes</strong></div>
+          </div>
+          <button class="primary" id="fund" type="submit">Fund job</button>
+        </form>
+        <div id="actions" hidden>
+          <button class="primary" id="pay">Buy supplier lookup · 0.20 XLM</button>
+          <button id="denied">Try an unapproved provider</button>
+          <button id="over">Try paying more than the balance</button>
+          <button id="close">Close and reclaim balance</button>
+        </div>
+        <button id="reset" class="text-button" hidden>Start a new demo</button>
+      </section>
+      <section class="activity" aria-labelledby="activity-title">
+        <div class="balance">
+          <span>Available to the agent</span>
+          <strong><span id="remaining">0.00</span> <small>XLM</small></strong>
+          <progress id="progress" value="0" max="1" aria-label="Share of the job budget remaining"></progress>
+          <div class="totals"><span>Funded <b id="funded">0.00</b></span><span>Spent <b id="spent">0.00</b></span><span>Returned <b id="returned">0.00</b></span></div>
+        </div>
+        <div class="receipt">
+          <h2 id="activity-title">Activity</h2>
+          <p id="empty">Fund the job to see payments and refunds here.</p>
+          <ul id="entries" aria-live="polite"></ul>
+        </div>
+      </section>
+    </div>
+    <section id="proof" class="proof" hidden>
+      <h2>Verified Stellar testnet run</h2>
+      <p>These transactions are from a separate testnet run with the same contract rules.</p>
+      <div id="proof-links"></div>
+    </section>
+    <p class="footer">Interactive amounts and actions are simulated in your browser.</p>
+  </main>
+</body>
+</html>
