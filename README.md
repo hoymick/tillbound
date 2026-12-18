@@ -4,13 +4,19 @@ Tillbound gives an AI agent a spending budget for one job. The owner funds the j
 
 ## Run the browser demo
 
-Use Node.js 22 or later.
+Use Node.js 22 or later and run `npm ci`.
 
 ```sh
 npm start
 ```
 
 Open http://127.0.0.1:4173. Fund a 2.00 XLM job, buy the 0.20 XLM lookup, then try an unapproved provider and an over-budget payment. Close the job to reclaim 1.80 XLM. The browser demo uses simulated funds and sample supplier data.
+
+## Use the live testnet workspace
+
+Open **Live testnet** in the sidebar. Connect a Varial (formerly Freighter) wallet on Testnet with testnet XLM. Fund a job, approve the transaction in your wallet, then pay the sample provider with the agent. The rejection buttons use Stellar RPC simulation. Close the job and approve the refund in your wallet.
+
+Tillbound creates a separate Testnet agent when the wallet connects. Friendbot funds the agent for fees, and its key stays in browser session storage. The owner signs through Varial. Save your job ID if you want to load and reclaim the balance from a different browser session. The job ID alone gives no spending authority.
 
 ## Verify on Stellar testnet
 
@@ -35,9 +41,9 @@ cargo test --locked --manifest-path contract/Cargo.toml
 ## Current scope
 
 - The contract supports separate owner and agent addresses, up to eight approved recipients, job budgets and expiration, ordered payment sequence numbers, and owner-only closure. The constructor fixes the settlement asset for the deployment.
-- The frontend is a browser replay. The script performs the live testnet transactions. The first build uses XLM to avoid a separate test-asset onboarding flow.
-- Wallet integration, a paid data provider, x402, and a live model are still pending. No mainnet deployment is included.
+- The simulation uses sample funds. The live testnet workspace uses Varial to sign funding and refunds and a separate browser-session agent to sign payments. Both use XLM.
+- The payment recipient is a sample provider. The live workspace sends actual testnet transactions. Paid data delivery, x402, and a live model are pending.
 
 ## Deploy the browser demo
 
-Run `npx wrangler deploy` from the repository root after authenticating with Cloudflare. The Worker configuration serves the static demo and testnet proof from `public/`. No hosted API keys, wallet credentials, or server process are needed.
+Run `npx wrangler deploy` from the repository root after authenticating with Cloudflare. Wrangler bundles the wallet client and serves the site from `dist/`. The browser connects directly to Stellar testnet. The Worker needs no hosted wallet credentials or API keys.

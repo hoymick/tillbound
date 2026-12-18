@@ -3,6 +3,9 @@
   "compatibility_date": "2026-12-18",
   "workers_dev": true,
   "assets": {
-    "directory": "./public"
+    "directory": "./dist"
+  },
+  "build": {
+    "command": "npm run build"
   }
 }

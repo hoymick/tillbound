@@ -3,6 +3,9 @@ import { readFile } from 'node:fs/promises';
 
 const files = new Map([
   ['/', ['index.html', 'text/html']],
+  ['/testnet.html', ['testnet.html', 'text/html']],
+  ['/testnet', ['testnet.html', 'text/html']],
+  ['/testnet-client.js', ['testnet-client.js', 'text/javascript']],
   ['/style.css', ['style.css', 'text/css']],
   ['/app.mjs', ['app.mjs', 'text/javascript']],
   ['/job.mjs', ['job.mjs', 'text/javascript']],
@@ -18,7 +21,7 @@ createServer(async (request, response) => {
   }
 
   try {
-    const data = await readFile(new URL('./public/' + file[0], import.meta.url));
+    const data = await readFile(new URL('./dist/' + file[0], import.meta.url));
     response.writeHead(200, {
       'content-type': file[1] + '; charset=utf-8',
       'x-content-type-options': 'nosniff',

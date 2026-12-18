@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f5f8">
+  <title>Tillbound — Stellar testnet</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./testnet-client.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <aside class="rail">
+    <a class="wordmark" href="./"><span class="mark" aria-hidden="true"><i></i><i></i></span>Tillbound</a>
+    <nav aria-label="Workspace">
+      <a href="./"><span aria-hidden="true">◫</span> Simulation</a>
+      <a href="#workspace" aria-current="page"><span aria-hidden="true">◇</span> Live testnet</a>
+    </nav>
+  </aside>
+  <main id="workspace" tabindex="-1">
+    <header class="top">
+      <span class="location">Workspace <span aria-hidden="true">/</span> Live testnet</span>
+      <span class="mode"><i aria-hidden="true"></i> Stellar testnet</span>
+    </header>
+    <div class="page">
+      <header class="intro">
+        <div>
+          <h1>Testnet job</h1>
+          <p>Fund a job from your wallet. A separate testnet agent can pay only the approved provider.</p>
+        </div>
+        <span id="status" class="status" role="status">Connect wallet</span>
+      </header>
+      <p id="notice" class="notice" aria-live="polite" hidden></p>
+      <div class="workspace">
+        <div class="overview">
+          <section class="balance" aria-labelledby="balance-title">
+            <h2 id="balance-title">Available to the agent</h2>
+            <div class="balance-value"><strong id="remaining">0.00</strong><span>XLM</span></div>
+            <progress id="progress" value="0" max="1" aria-label="Share of the job budget remaining"></progress>
+            <dl class="totals">
+              <div><dt>Funded</dt><dd id="funded">0.00</dd></div>
+              <div><dt>Spent</dt><dd id="spent">0.00</dd></div>
+              <div><dt>Returned</dt><dd id="returned">0.00</dd></div>
+            </dl>
+          </section>
+          <section class="activity panel" aria-labelledby="activity-title">
+            <div class="panel-heading"><h2 id="activity-title">Activity</h2><span>Testnet XLM</span></div>
+            <div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">≡</span><strong>No activity yet</strong><p>Connect your wallet to fund a job.</p></div>
+            <ul id="entries" aria-label="Job activity" aria-live="polite"></ul>
+          </section>
+        </div>
+        <section class="controls panel" aria-labelledby="controls-title">
+          <div class="panel-heading"><h2 id="controls-title">Job controls</h2></div>
+          <div class="live-controls">
+            <div id="connect-panel">
+              <p>Open Varial (formerly Freighter), switch to Testnet, and connect a wallet funded with testnet XLM.</p>
+              <button class="primary" id="connect" disabled>Connect Varial</button>
+            </div>
+            <div id="wallet-panel" hidden>
+              <dl class="rules live-rules">
+                <div><dt>Wallet</dt><dd><a id="owner" target="_blank" rel="noopener"></a></dd></div>
+                <div><dt>Job agent</dt><dd><a id="agent" target="_blank" rel="noopener"></a></dd></div>
+                <div><dt>Approved provider</dt><dd><a id="provider" target="_blank" rel="noopener">Supplier Registry</a></dd></div>
+                <div><dt>Access window</dt><dd id="window">15 minutes</dd></div>
+              </dl>
+              <form id="create" class="live-form">
+                <label for="budget">Job budget</label>
+                <div class="input-wrap"><input id="budget" type="number" required min="0.20" max="100" step="0.01" value="2.00"><span>XLM</span></div>
+                <button class="primary" id="fund" type="submit">Fund job</button>
+              </form>
+              <div id="actions" class="live-controls" hidden>
+                <button id="pay" class="primary"><span>Pay sample provider</span><span class="price">0.20 XLM</span></button>
+                <fieldset class="checks">
+                  <legend>Simulate a rejected payment</legend>
+                  <button id="denied">Try an unapproved provider</button>
+                  <button id="over">Try paying more than the balance</button>
+                </fieldset>
+                <button id="close" class="secondary">Close and reclaim balance</button>
+                <button id="refresh" class="secondary">Refresh from Stellar</button>
+              </div>
+              <button id="reset" class="secondary" hidden>Start a new job</button>
+              <details id="recovery">
+                <summary>Recover a job by ID</summary>
+                <form id="load" class="live-form">
+                  <label for="job-id">Job ID</label>
+                  <input id="job-id" spellcheck="false" pattern="[a-fA-F0-9]{64}" required class="recovery-input">
+                  <button type="submit">Load job</button>
+                </form>
+              </details>
+              <div id="job-reference" hidden><label for="current-id">Current job ID</label><input id="current-id" readonly class="recovery-input"><p>Save this ID to recover the job from another browser.</p></div>
+              <button id="disconnect" class="secondary">Switch wallet</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="proof panel" aria-labelledby="proof-title">
+        <div><h2 id="proof-title">Stellar contract</h2><p>Payments are testnet transfers to a sample provider.</p></div>
+        <div id="proof-links"><a id="contract-proof" target="_blank" rel="noopener">View on Stellar Expert</a></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

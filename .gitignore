@@ -3,3 +3,4 @@ contract/target/
 contract/test_snapshots/
 .env
 .tillbound/
+dist/

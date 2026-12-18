@@ -156,3 +156,22 @@ footer { padding-top: 15px; color: var(--muted); font-size: 13px; }
   .rail { flex-wrap: wrap; column-gap: 5px; }
   .rail nav a { font-size: 11px; padding-inline: 4px; }
 }
+.rail nav a[aria-current] { background: var(--lavender); color: #4324ae; }
+.rail nav:has(a[aria-current]) a:first-child:not(:hover):not([aria-current]) { background: transparent; color: var(--muted); }
+.live-controls { padding: 16px 22px 22px; }
+.live-controls .live-controls, .live-form { padding: 0; }
+.live-controls p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+#connect { margin-top: 13px; }
+.live-rules { padding: 0 0 17px; }
+.live-controls .secondary + .secondary, .live-controls .secondary + details, .live-controls details + .secondary { margin-top: 9px; }
+.live-controls #reset { margin-inline: 0; width: 100%; }
+.live-controls details { border-top: 1px solid var(--line); margin-top: 13px; padding: 10px 0; }
+.live-controls details .live-form { margin-top: 11px; }
+.live-controls summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.recovery-input { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 7px; font: 13px ui-monospace, monospace; }
+#job-reference { margin-block: 7px 13px; }
+#job-reference p { font-size: 13px; }
+.notice { margin-bottom: 17px; padding: 11px 14px; background: var(--lavender); color: #32236a; border-radius: 9px; overflow-wrap: anywhere; }
+.notice[data-kind="error"] { background: #fff0f2; color: var(--red); }
+#entries a { margin-top: 4px; display: inline-block; color: var(--violet); font-size: 13px; }
+@media (max-width: 515px) { .rail { flex-wrap: wrap; } }
