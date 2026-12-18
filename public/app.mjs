@@ -5,8 +5,25 @@ const format = (amount) => (amount / 100).toFixed(2);
 const provider = 'Supplier Registry';
 let job;
 
+function updateClock() {
+  const open = Boolean(job && !job.closed);
+  const seconds = open ? Math.max(0, Math.ceil((job.expires - Date.now()) / 1000)) : 0;
+  const state = job?.closed ? 'closed' : open ? (seconds > 0 ? 'active' : 'expired') : 'ready';
+  const status = byId('status');
+  const labels = { ready: 'Ready to fund', active: 'Active', expired: 'Expired', closed: 'Closed' };
+  if (status.dataset.state !== state) {
+    status.dataset.state = state;
+    status.textContent = labels[state];
+  }
+  byId('window-label').textContent = open ? 'Time remaining' : 'Access window';
+  byId('access-window').textContent = open
+    ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+    : job?.closed ? 'Ended' : '15 minutes';
+  for (const id of ['pay', 'denied', 'over']) byId(id).disabled = open && seconds === 0;
+}
+
 function render() {
-  byId('status').textContent = job?.closed ? 'Closed' : job ? 'Active' : 'Ready';
+  updateClock();
   byId('create').hidden = Boolean(job);
   byId('actions').hidden = !job || job.closed;
   byId('reset').hidden = !job?.closed;
@@ -48,6 +65,7 @@ byId('create').addEventListener('submit', (event) => {
   job = newJob(Math.round(byId('budget').valueAsNumber * 100));
   record('Job funded', 'Spending access ends in 15 minutes', '+' + format(job.budget) + ' XLM', 'funded');
   render();
+  byId('pay').focus();
 });
 byId('pay').addEventListener('click', () => pay(provider, 20));
 byId('denied').addEventListener('click', () => pay('Unknown Market', 20));
@@ -56,6 +74,7 @@ byId('close').addEventListener('click', () => {
   close(job);
   record('Job closed', 'Unused balance returned to the owner', format(job.refund) + ' XLM', 'refund');
   render();
+  byId('reset').focus();
 });
 byId('reset').addEventListener('click', () => {
   job = undefined;
@@ -64,6 +83,8 @@ byId('reset').addEventListener('click', () => {
   render();
   byId('budget').focus();
 });
+
+setInterval(() => { if (job && !job.closed) updateClock(); }, 1000);
 
 try {
   const response = await fetch('./testnet-evidence.json');
@@ -81,6 +102,7 @@ try {
       byId('proof-links').append(link);
     }
     byId('proof').hidden = false;
+    byId('proof-nav').hidden = false;
   }
 } catch {
   // The interactive demo is available offline.

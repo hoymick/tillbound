@@ -3,65 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A spending budget for one AI job.">
-  <title>Tillbound</title>
+  <meta name="description" content="Tillbound gives AI agents a budget for one job.">
+  <meta name="theme-color" content="#f5f5f8">
+  <title>Tillbound — Job workspace</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i></span>Tillbound</div>
-    <span class="mode">Interactive demo</span>
-  </header>
-  <main>
-    <div class="intro">
-      <h1>A budget for<br>one AI job.</h1>
-      <p>Decide what your agent can spend. See every payment it makes.</p>
-    </div>
-    <div class="workspace">
-      <section class="controls" aria-labelledby="job-title">
-        <div class="section-head">
-          <h2 id="job-title">Supplier research</h2>
-          <span id="status" class="status">Ready</span>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <aside class="rail">
+    <a class="wordmark" href="#workspace"><span class="mark" aria-hidden="true"><i></i><i></i></span>Tillbound</a>
+    <nav aria-label="Workspace">
+      <a href="#workspace"><span aria-hidden="true">◫</span> Job</a>
+      <a href="#activity"><span aria-hidden="true">≡</span> Activity</a>
+      <a id="proof-nav" href="#proof" hidden><span aria-hidden="true">◇</span> Testnet proof</a>
+    </nav>
+    <small class="rail-note">Stellar spending controls</small>
+  </aside>
+  <main id="workspace" tabindex="-1">
+    <header class="top">
+      <span class="location">Workspace <span aria-hidden="true">/</span> Supplier research</span>
+      <span class="mode"><i aria-hidden="true"></i> Simulation</span>
+    </header>
+    <div class="page">
+      <header class="intro">
+        <div>
+          <h1>Supplier research</h1>
+          <p>Give your agent a budget to look up wholesale prices.</p>
         </div>
-        <p class="description">Give the agent a budget to look up wholesale prices.</p>
-        <form id="create">
-          <label for="budget">Job budget <span>(demo XLM)</span></label>
-          <div class="input-wrap"><input id="budget" type="number" required min="0.20" max="1000" step="0.01" value="2.00"><span>XLM</span></div>
-          <div class="rules">
-            <div><span>Approved provider</span><strong>Supplier Registry</strong></div>
-            <div><span>Access window</span><strong>15 minutes</strong></div>
+        <span id="status" class="status" data-state="ready" role="status">Ready to fund</span>
+      </header>
+
+      <div class="workspace">
+        <div class="overview">
+          <section class="balance" aria-labelledby="balance-title">
+            <h2 id="balance-title">Available to the agent</h2>
+            <div class="balance-value"><strong id="remaining">0.00</strong><span>XLM</span></div>
+            <progress id="progress" value="0" max="1" aria-label="Share of the job budget remaining"></progress>
+            <dl class="totals">
+              <div><dt>Funded</dt><dd id="funded">0.00</dd></div>
+              <div><dt>Spent</dt><dd id="spent">0.00</dd></div>
+              <div><dt>Returned</dt><dd id="returned">0.00</dd></div>
+            </dl>
+          </section>
+          <section class="activity panel" id="activity" aria-labelledby="activity-title">
+            <div class="panel-heading"><h2 id="activity-title">Activity</h2><span>Demo XLM</span></div>
+            <div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">≡</span><strong>No transactions yet</strong><p>Fund the job to start recording activity.</p></div>
+            <ul id="entries" aria-label="Job activity" aria-live="polite"></ul>
+          </section>
+        </div>
+        <section class="controls panel" aria-labelledby="controls-title">
+          <div class="panel-heading"><h2 id="controls-title">Job controls</h2></div>
+          <dl class="rules">
+            <div><dt>Approved provider</dt><dd>Supplier Registry</dd></div>
+            <div><dt id="window-label">Access window</dt><dd id="access-window">15 minutes</dd></div>
+          </dl>
+          <form id="create">
+            <label for="budget">Job budget</label>
+            <div class="input-wrap"><input id="budget" type="number" required min="0.20" max="1000" step="0.01" value="2.00"><span>XLM</span></div>
+            <button class="primary" id="fund" type="submit">Fund job</button>
+          </form>
+          <div id="actions" hidden>
+            <button class="primary" id="pay"><span>Buy supplier lookup</span><span class="price">0.20 XLM</span></button>
+            <fieldset class="checks">
+              <legend>Try the spending rules</legend>
+              <button id="denied">Try an unapproved provider</button>
+              <button id="over">Try paying more than the balance</button>
+            </fieldset>
+            <button id="close" class="secondary">Close and reclaim balance</button>
           </div>
-          <button class="primary" id="fund" type="submit">Fund job</button>
-        </form>
-        <div id="actions" hidden>
-          <button class="primary" id="pay">Buy supplier lookup · 0.20 XLM</button>
-          <button id="denied">Try an unapproved provider</button>
-          <button id="over">Try paying more than the balance</button>
-          <button id="close">Close and reclaim balance</button>
-        </div>
-        <button id="reset" class="text-button" hidden>Start a new demo</button>
+          <button id="reset" class="primary" hidden>Start a new demo</button>
+        </section>
+      </div>
+
+      <section id="proof" class="proof panel" aria-labelledby="proof-title" hidden>
+        <div><h2 id="proof-title">Stellar testnet receipts</h2><p>On-chain transactions from a separate testnet run.</p></div>
+        <div id="proof-links"></div>
       </section>
-      <section class="activity" aria-labelledby="activity-title">
-        <div class="balance">
-          <span>Available to the agent</span>
-          <strong><span id="remaining">0.00</span> <small>XLM</small></strong>
-          <progress id="progress" value="0" max="1" aria-label="Share of the job budget remaining"></progress>
-          <div class="totals"><span>Funded <b id="funded">0.00</b></span><span>Spent <b id="spent">0.00</b></span><span>Returned <b id="returned">0.00</b></span></div>
-        </div>
-        <div class="receipt">
-          <h2 id="activity-title">Activity</h2>
-          <p id="empty">Fund the job to see payments and refunds here.</p>
-          <ul id="entries" aria-live="polite"></ul>
-        </div>
-      </section>
+      <footer>Demo actions use simulated funds.</footer>
     </div>
-    <section id="proof" class="proof" hidden>
-      <h2>Verified Stellar testnet run</h2>
-      <p>These transactions are from a separate testnet run with the same contract rules.</p>
-      <div id="proof-links"></div>
-    </section>
-    <p class="footer">Interactive amounts and actions are simulated in your browser.</p>
   </main>
 </body>
 </html>
